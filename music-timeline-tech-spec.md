@@ -1,6 +1,6 @@
 # Technische Spezifikation: Music Timeline – Rock Edition
 
-**Version:** 0.4 (Entwurf), Grundlage: SRS 1.3
+**Version:** 0.5 (Entwurf), Grundlage: SRS 1.3
 
 ## 1. Technik
 
@@ -71,6 +71,7 @@ Quelle ist `devicemotion`, Wert `accelerationIncludingGravity.z`.
 
 - Die IFrame-API wird beim App-Start geladen.
 - Der Player (mindestens 200 × 200 px, unverdeckt) entsteht erst bei PLAYING und wird danach mit `destroy()` entfernt.
+- Der Player läuft im erweiterten Datenschutzmodus (`host: https://www.youtube-nocookie.com`). Ohne Cookies zeigt YouTube keine personalisierte Werbung; ganz ausschließen lässt sich Werbung nicht.
 - Videofehler (`onError`): Song als gespielt markieren und sofort einen Ersatz laden.
 - `onAutoplayBlocked` oder keine Internetverbindung: verständliche Meldung, zurück nach READY, der Song bleibt ungespielt.
 - Manueller Start: Countdown von 5 s, damit das Handy vorher abgelegt werden kann.

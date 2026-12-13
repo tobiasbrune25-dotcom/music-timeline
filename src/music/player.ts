@@ -14,6 +14,8 @@ export function createPlayer(box: HTMLElement, videoId: string, onError: () => v
   box.replaceChildren(el);
   let active = true;
   const player = new YT.Player(el, {
+    // Erweiterter Datenschutzmodus: keine Cookies, daher keine personalisierte Werbung (Spec §6)
+    host: 'https://www.youtube-nocookie.com',
     width: '100%', height: 220, videoId,
     playerVars: { autoplay: 1, playsinline: 1, origin: location.origin },
     events: {
