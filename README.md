@@ -1,66 +1,50 @@
-# Music Timeline – Rock Edition
+# Music Timeline – Rock Edition (v0.5)
 
-Musikquiz für mehrere Spieler an einem Android-Smartphone. Grundlage: `music-timeline-srs-v1.3.md` und `music-timeline-tech-spec.md`.
+Musikquiz für mehrere Spieler an einem Android-Smartphone. Eine einzelne HTML-Datei ohne Build, basierend auf der App v0.4, ergänzt um die Umdrehfunktion.
 
-## Entwickeln
+Online: https://tobiasbrune25-dotcom.github.io/music-timeline/
 
-Voraussetzung: Node.js (LTS).
+## Ablauf einer Runde
+
+1. Die App zieht einen Song und fordert auf, das Handy mit dem Display nach unten abzulegen.
+2. Liegt das Display 0,7 s stabil unten, startet der YouTube-Player (`youtube-nocookie.com`).
+3. Zurückdrehen (oder spätestens nach 60 s) entfernt den Player.
+4. Der Spieler tippt auf die Position in seiner Zeitleiste; erst dann wird der Song aufgedeckt.
+
+Ohne Bewegungssensor: „Manuell starten (5 s)“ und „Stoppen“. „Nochmal hören“ startet den Ablauf erneut.
+
+Die Schwellen stehen in `index.html` (`DOWN_Z`, `DOWN_MS`, `UP_Z`, `UP_MS`, `MAX_PLAY_MS`).
+
+## Dateien
+
+| Datei | Inhalt |
+|---|---|
+| `index.html` | Die ganze App mit Songkatalog (500 Titel mit YouTube-Links) |
+| `sw.js` | Service Worker: Seite erst aus dem Netz, sonst aus dem Speicher; nie YouTube |
+| `manifest.webmanifest`, `icon-*.png` | Installation als App |
+| `docs/` | Anforderungen (SRS 1.3) und die technische Spezifikation der früheren TypeScript-Version (in der Git-Historie bis Commit `fead45b`) |
+
+## Ändern und veröffentlichen
+
+Dateien bearbeiten, dann:
 
 ```powershell
-npm ci
-npm test
-npm run dev
+git add -A
+git commit -m "…"
+git push
 ```
 
-`npm run build` erzeugt die fertige App in `dist/`. Der Service Worker ist nur im Build aktiv, nicht in `npm run dev`.
-
-## Veröffentlichen auf GitHub Pages
-
-Einmalig:
-
-1. Git installieren: `winget install --id Git.Git -e`, danach das Terminal neu öffnen.
-2. Auf github.com ein neues Repository anlegen, z. B. `music-timeline`, ohne README.
-   Mit einem kostenlosen Konto muss es öffentlich sein, damit Pages funktioniert.
-3. Im Projektordner:
-
-   ```powershell
-   git init -b main
-   git add .
-   git commit -m "Music Timeline"
-   git remote add origin https://github.com/<name>/music-timeline.git
-   git push -u origin main
-   ```
-
-4. Im Repository unter **Settings → Pages → Build and deployment → Source** „GitHub Actions“ wählen.
-5. Unter **Actions** den Lauf „Deploy“ abwarten (bei Bedarf mit „Run workflow“ neu starten).
-   Danach ist die App erreichbar unter `https://<name>.github.io/music-timeline/`.
-
-Jede weitere Änderung: `git add .`, `git commit -m "…"`, `git push`. Der Workflow testet, baut und veröffentlicht automatisch; schlägt ein Test fehl, wird nichts veröffentlicht.
+Der Workflow `Deploy` veröffentlicht die Dateien unverändert auf GitHub Pages.
 
 ## Auf dem Android-Handy installieren
 
 1. Die Adresse in Chrome öffnen.
 2. Menü (⋮) → **App installieren** bzw. **Zum Startbildschirm hinzufügen**.
-3. Die App vom Startbildschirm starten. Ohne Internet zeigt sie den gespeicherten Spielstand; Musik braucht Internet.
 
-Nach einem Update lädt die App die neue Version beim nächsten Start mit Internetverbindung.
-
-## Gerätetests
-
-Am Handy zu prüfen (SRS Abschnitt 6):
-
-| ID | Prüfen |
-|---|---|
-| AC-003 | Handy mit Display nach unten ablegen: Musik startet nach kurzer Zeit |
-| AC-004 | Zurückdrehen: Musik stoppt, Platzierung ohne Titelangaben |
-| AC-012 | Ohne Sensor (z. B. am Laptop): „Manuell starten“ und „Stoppen“ funktionieren |
-| AC-014 | App lässt sich installieren und vom Startbildschirm starten |
-| AC-015 | 60 Sekunden liegen lassen: Musik stoppt von selbst, keine Titelangaben sichtbar |
-
-Die Schwellen der Lageerkennung stehen in `src/device/orientation.ts`.
+Nach einem Update: App schließen und mit Internet neu starten.
 
 ## Bekannte Einschränkungen
 
-- Die Vereinbarkeit der Wiedergabe mit Display nach unten mit den YouTube-Richtlinien ist nicht geklärt (SRS Abschnitt 9).
-- Die Seite ist öffentlich erreichbar, auch die Songliste mit den YouTube-Links.
-- Ohne Sensor kann beim manuellen Stopp kurz der Videotitel sichtbar werden.
+- Die Vereinbarkeit der Wiedergabe mit Display nach unten mit den YouTube-Richtlinien ist nicht geklärt.
+- Nicht abspielbare Videos werden nicht automatisch erkannt; „Song überspringen“ hilft.
+- Die Startkarte je Spieler und das Speichern einer laufenden Partie hat v0.5 nicht (wie v0.4).
