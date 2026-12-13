@@ -5,7 +5,6 @@ import { saveGame, loadGame, clearGame } from './storage/store';
 import { startView, playersView, settingsView, overviewView, placementView, resultView, endView } from './ui/views';
 import { h, screen } from './ui/dom';
 import { playRound } from './ui/round';
-import { loadYouTubeApi } from './music/player';
 import { allowSleep } from './device/wakelock';
 
 let songs: Song[] = [];
@@ -46,8 +45,6 @@ function overview(game: Game, message = ''): void {
       return overviewView(game, saved, () => void playRound(game, songs, saveGame, overview, overview), home, message);
   }
 }
-
-loadYouTubeApi();
 
 // Offline-Betrieb (NFR-005); im Entwicklungsserver aus, damit kein alter Stand hängen bleibt.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {

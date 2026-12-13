@@ -1,7 +1,7 @@
 import { h, button, screen } from './dom';
-import { transition, replaceSong, startRound, type Game } from '../game/state';
+import { transition, startRound, type Game } from '../game/state';
 import type { Song } from '../music/catalog';
-import { createPlayer, playerReady, loadYouTubeApi } from '../music/player';
+import { createPlayer } from '../music/player';
 import { flipDetector, onMotion, requestMotion } from '../device/orientation';
 import { keepAwake, allowSleep } from '../device/wakelock';
 
@@ -26,7 +26,7 @@ export async function playRound(
   };
   const set = (g: Game) => { game = g; save(g); };
   const abort = (message: string) => {
-    cleanup(); allowSleep(); loadYouTubeApi();
+    cleanup(); allowSleep();
     fail(transition(transition(game, 'ERROR'), 'READY'), message);
   };
   const offline = () => abort('Keine Internetverbindung.');
@@ -42,12 +42,8 @@ export async function playRound(
     clearTimeout(timer); removePlayer();
     const box = h('div');
     screen('Musik läuft', h('p', {}, 'Zum Stoppen zurückdrehen.'), box, button('Stoppen', stop));
-    removePlayer = createPlayer(box, game.currentSong!.sourceId, () => {
-      const next = replaceSong(game, songs);
-      set(next);
-      if (next.status === 'GAME_FINISHED') { cleanup(); allowSleep(); done(next); }
-      else setTimeout(load); // nicht im Callback des alten Players zerstören
-    }, () => abort('Der Browser hat die Wiedergabe blockiert. Bitte erneut starten.'));
+    removePlayer = createPlayer(box, game.currentSong!.sourceId);
+
     timer = window.setTimeout(() => {
       removePlayer(); removePlayer = () => {};
       set(transition(game, 'WAITING_FOR_FLIP_BACK'));
@@ -57,7 +53,7 @@ export async function playRound(
 
   const play = () => {
     clearTimeout(fallback); clearInterval(countdown);
-    if (!playerReady()) return abort('YouTube ist nicht erreichbar. Bitte Verbindung prüfen und erneut versuchen.');
+    if (!navigator.onLine) return abort('Keine Internetverbindung. Bitte Verbindung prüfen und erneut versuchen.');
     set(transition(game, 'PLAYING'));
     window.addEventListener('offline', offline);
     watch('up', stop);

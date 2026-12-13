@@ -1,6 +1,6 @@
 # Technische Spezifikation: Music Timeline – Rock Edition
 
-**Version:** 0.5 (Entwurf), Grundlage: SRS 1.3
+**Version:** 0.6 (Entwurf), Grundlage: SRS 1.3
 
 ## 1. Technik
 
@@ -69,11 +69,10 @@ Quelle ist `devicemotion`, Wert `accelerationIncludingGravity.z`.
 
 ## 6. Wiedergabe
 
-- Die IFrame-API wird beim App-Start geladen.
-- Der Player (mindestens 200 × 200 px, unverdeckt) entsteht erst bei PLAYING und wird danach mit `destroy()` entfernt.
-- Der Player läuft im erweiterten Datenschutzmodus (`host: https://www.youtube-nocookie.com`). Ohne Cookies zeigt YouTube keine personalisierte Werbung; ganz ausschließen lässt sich Werbung nicht.
-- Videofehler (`onError`): Song als gespielt markieren und sofort einen Ersatz laden.
-- `onAutoplayBlocked` oder keine Internetverbindung: verständliche Meldung, zurück nach READY, der Song bleibt ungespielt.
+- Der Player ist ein einfaches eingebettetes `<iframe>` (`https://www.youtube-nocookie.com/embed/<id>?autoplay=1&playsinline=1&rel=0`), ohne IFrame-API. Er (mindestens 200 × 200 px, unverdeckt) entsteht erst bei PLAYING und wird danach aus dem DOM entfernt.
+- Der Player läuft im erweiterten Datenschutzmodus (`youtube-nocookie.com`). Ohne Cookies zeigt YouTube keine personalisierte Werbung; ganz ausschließen lässt sich Werbung nicht.
+- Ohne IFrame-API meldet der Player weder Videofehler noch blockierte Wiedergabe. Ein automatischer Ersatzsong findet nicht statt (siehe Abschnitt 10).
+- Keine Internetverbindung: verständliche Meldung, zurück nach READY, der Song bleibt ungespielt.
 - Manueller Start: Countdown von 5 s, damit das Handy vorher abgelegt werden kann.
 
 ## 7. Spiellogik
@@ -95,10 +94,11 @@ Quelle ist `devicemotion`, Wert `accelerationIncludingGravity.z`.
 ## 9. Tests
 
 - **Unit:** Zustandsübergänge, Platzierung (auch gleiche Jahre), Gewinner, Songauswahl ohne Wiederholung, Katalogprüfung, Lageerkennung mit simulierten Werten.
-- **Integration:** Speichern und Wiederherstellen, Ersatzsong bei Videofehler.
+- **Integration:** Speichern und Wiederherstellen. `replaceSong` (Ersatzsong) ist getestet, wird aber derzeit nicht ausgelöst.
 - **Am Gerät:** AC-003, AC-004, AC-012, AC-014, AC-015.
 
 ## 10. Offen
 
 - Ohne Sensor kann beim manuellen Stopp der Videotitel sichtbar werden (FR-007 nicht vollständig erfüllbar).
 - Vereinbarkeit mit den YouTube-Richtlinien ist rechtlich nicht geklärt.
+- Einfaches iframe statt IFrame-API (gewählt, weil die IFrame-API-Einbindung am Gerät Werbung zeigte): nicht abspielbare Videos werden nicht erkannt, FR-005 (Ersatzsong) und AC-011 sind derzeit nicht erfüllt.
