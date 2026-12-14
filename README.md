@@ -21,7 +21,7 @@ Die Schwellen stehen in `index.html` (`DOWN_Z`, `DOWN_MS`, `UP_Z`, `UP_MS`).
 |---|---|
 | `index.html` | Die ganze App mit Songkatalog (500 Titel mit YouTube-Links) |
 | `sw.js` | Service Worker: Seite erst aus dem Netz, sonst aus dem Speicher; nie YouTube |
-| `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png` | Installation als App |
+| `manifest.webmanifest`, `icon-vinyl-*.png`, `apple-touch-icon-vinyl.png` | Installation als App |
 | `docs/` | Anforderungen (SRS 1.3) und die technische Spezifikation der früheren TypeScript-Version (in der Git-Historie bis Commit `fead45b`) |
 
 ## Ändern und veröffentlichen
