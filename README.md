@@ -6,7 +6,7 @@ Online: https://tobiasbrune25-dotcom.github.io/music-timeline/
 
 ## Ablauf einer Runde
 
-1. Die App zieht einen Song und fordert auf, das Handy mit dem Display nach unten abzulegen.
+1. Jeder Spieler bekommt zu Beginn eine aufgedeckte Startkarte (zählt nicht als Punkt). Danach zieht die App einen Song und fordert auf, das Handy mit dem Display nach unten abzulegen.
 2. Liegt das Display 0,7 s stabil unten, startet der YouTube-Player (`youtube-nocookie.com`).
 3. Zurückdrehen stoppt den Song, sonst läuft er bis zum Ende.
 4. Der Spieler tippt in seiner Zeitleiste (eine Spalte pro Jahrzehnt, waagerecht scrollbar) auf „＋ hier einordnen“; danach erscheinen Titel, Interpret und Jahr.
@@ -47,4 +47,4 @@ Nach einem Update: App schließen und mit Internet neu starten.
 
 - Die Vereinbarkeit der Wiedergabe mit Display nach unten mit den YouTube-Richtlinien ist nicht geklärt.
 - Nicht abspielbare Videos werden nicht automatisch erkannt; „Song überspringen“ hilft.
-- Die Startkarte je Spieler und das Speichern einer laufenden Partie hat v0.5 nicht (wie v0.4).
+- Eine laufende Partie wird nicht gespeichert.
