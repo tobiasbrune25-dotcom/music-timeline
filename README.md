@@ -9,7 +9,7 @@ Online: https://tobiasbrune25-dotcom.github.io/music-timeline/
 1. Die App zieht einen Song und fordert auf, das Handy mit dem Display nach unten abzulegen.
 2. Liegt das Display 0,7 s stabil unten, startet der YouTube-Player (`youtube-nocookie.com`).
 3. Zurückdrehen stoppt den Song, sonst läuft er bis zum Ende.
-4. Der Spieler tippt auf die Position in seiner Zeitleiste; erst dann wird der Song aufgedeckt.
+4. Der Spieler tippt in seiner Zeitleiste (eine Spalte pro Jahrzehnt, waagerecht scrollbar) auf „＋ hier einordnen“; danach erscheinen Titel, Interpret und Jahr.
 
 Ohne Bewegungssensor: „Manuell starten (5 s)“ und „Stoppen“. „Nochmal hören“ startet den Ablauf erneut.
 
