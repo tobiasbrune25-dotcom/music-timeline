@@ -19,7 +19,7 @@ Die Schwellen stehen in `index.html` (`DOWN_Z`, `DOWN_MS`, `UP_Z`, `UP_MS`).
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Die ganze App mit Songkatalog (500 Titel mit YouTube-Links) |
+| `index.html` | Die ganze App mit beiden eingebauten Playlists (800 Titel mit YouTube-Links) |
 | `sw.js` | Service Worker: Seite erst aus dem Netz, sonst aus dem Speicher; nie YouTube |
 | `manifest.webmanifest`, `icon-vinyl-*.png`, `apple-touch-icon-vinyl.png` | Installation als App |
 | `docs/` | Anforderungen (SRS 1.3) und die technische Spezifikation der früheren TypeScript-Version (in der Git-Historie bis Commit `fead45b`) |
@@ -51,8 +51,6 @@ Nach einem Update: App schließen und mit Internet neu starten.
 
 ## Playlists
 
-In `playlists/` liegen Songlisten zum Import über „Songdatenbank verwalten“ → „Songliste importieren“. Achtung: Der Import ersetzt die aktuelle Liste.
+Beim Spielstart wählt man eine oder mehrere Playlists (und Jahrzehnte). Eingebaut sind „Rock Edition“ (500 Songs) und „Deutsche Charts 70er–heute“ (300 Songs). Unter „Playlists und Songs verwalten“ lassen sich weitere Playlists als JSON importieren (eine Datei = eine neue Playlist), exportieren, umbenennen und löschen. Songs, die in mehreren gewählten Playlists stehen, kommen im Spiel nur einmal vor.
 
-| Datei | Inhalt |
-|---|---|
-| `charts-deutschland-70er-bis-heute.json` | 300 große Hits der deutschen Charts, 50 je Jahrzehnt (70er bis 2020er), mit geprüften YouTube-Links |
+`playlists/charts-deutschland-70er-bis-heute.json` ist die Quelle der eingebauten Chart-Playlist und zeigt das Importformat (`artist`, `title`, `year`, `video`).
