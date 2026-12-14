@@ -48,3 +48,11 @@ Nach einem Update: App schließen und mit Internet neu starten.
 - Die Vereinbarkeit der Wiedergabe mit Display nach unten mit den YouTube-Richtlinien ist nicht geklärt.
 - Nicht abspielbare Videos werden nicht automatisch erkannt; „Song überspringen“ hilft.
 - Eine laufende Partie wird nicht gespeichert.
+
+## Playlists
+
+In `playlists/` liegen Songlisten zum Import über „Songdatenbank verwalten“ → „Songliste importieren“. Achtung: Der Import ersetzt die aktuelle Liste.
+
+| Datei | Inhalt |
+|---|---|
+| `charts-deutschland-70er-bis-heute.json` | 300 große Hits der deutschen Charts, 50 je Jahrzehnt (70er bis 2020er), mit geprüften YouTube-Links |
