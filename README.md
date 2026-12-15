@@ -6,14 +6,12 @@ Online: https://tobiasbrune25-dotcom.github.io/music-timeline/
 
 ## Ablauf einer Runde
 
-1. Jeder Spieler bekommt zu Beginn eine aufgedeckte Startkarte (zählt nicht als Punkt). Danach zieht die App einen Song und fordert auf, das Handy mit dem Display nach unten abzulegen.
-2. Liegt das Display 0,7 s stabil unten, startet der YouTube-Player (`youtube-nocookie.com`).
-3. Zurückdrehen stoppt den Song, sonst läuft er bis zum Ende.
+1. Jeder Spieler bekommt zu Beginn eine aufgedeckte Startkarte (zählt nicht als Punkt). Danach zieht die App einen Song.
+2. Die Musik startet auf zwei Wegen: Handy 0,7 s mit dem Display nach unten hinlegen oder auf die Fläche „▶ Tippen zum Abspielen“ tippen. Die Fläche verdeckt Titel und Video, auch während der Song läuft.
+3. Der Song läuft bis zum Ende. Zurückdrehen (nach dem Hinlegen) oder „Stoppen“ beendet ihn früher.
 4. Der Spieler tippt in seiner Zeitleiste (eine Spalte pro Jahrzehnt, waagerecht scrollbar) auf „＋ hier einordnen“; danach erscheinen Titel, Interpret und Jahr.
 
-Ohne Bewegungssensor: „Manuell starten (5 s)“ und „Stoppen“.
-
-Auf iPhone und iPad startet Safari Ton nur nach einem Tippen. Dort erscheint der Player sofort, verdeckt von „▶ Tippen zum Abspielen“; der Tipp geht direkt an YouTube. Weil Titel und Video verdeckt bleiben, muss das Handy nicht umgedreht werden: Der Song läuft bis zum Ende, bis „Stoppen“ oder bis er eingeordnet wird.
+Auf iPhone und iPad startet Safari Ton nur nach einem Tippen direkt in den Player. Dort gibt es nur den Weg über die Fläche; Umdrehen ist nicht nötig, weil Titel und Video verdeckt bleiben.
 
 Die Schwellen stehen in `index.html` (`DOWN_Z`, `DOWN_MS`, `UP_Z`, `UP_MS`).
 
