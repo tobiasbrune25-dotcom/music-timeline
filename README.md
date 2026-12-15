@@ -1,4 +1,4 @@
-# Music Timeline – Rock Edition (v0.5)
+# Music Timeline (v1.0)
 
 Musikquiz für mehrere Spieler an einem Android-Smartphone. Eine einzelne HTML-Datei ohne Build, basierend auf der App v0.4, ergänzt um die Umdrehfunktion.
 
@@ -14,6 +14,16 @@ Online: https://tobiasbrune25-dotcom.github.io/music-timeline/
 Auf iPhone und iPad startet Safari Ton nur nach einem Tippen direkt in den Player. Dort gibt es nur den Weg über die Fläche; Umdrehen ist nicht nötig, weil Titel und Video verdeckt bleiben.
 
 Die Schwellen stehen in `index.html` (`DOWN_Z`, `DOWN_MS`, `UP_Z`, `UP_MS`).
+
+## Münzen und Raten (Schalter beim Spielstart)
+
+- Jeder startet mit 2 Münzen 🪙, höchstens 5.
+- Der Spieler sagt Interpret und Titel laut, bevor er einordnet. Nach dem Aufdecken fragt die App „Hat … Interpret und Titel richtig genannt?“ – „Ja, beides“ gibt 1 Münze (auch bei falscher Einordnung).
+- Wette (1 Münze): Nach dem Einordnen, vor dem Aufdecken, kann ein Mitspieler eine andere Stelle in der Zeitleiste des aktiven Spielers wählen. Liegt der aktive Spieler falsch und der Wettende richtig, bekommt der Wettende den Song und den Punkt.
+- Überspringen (1 Münze): neuer Song für denselben Spieler. Freikarte (3 Münzen): der Song kommt ohne Raten richtig in die Zeitleiste, +1 Punkt.
+- „Video geht nicht“ zieht kostenlos einen neuen Song.
+
+Die Versionsnummer steht oben in der App (`appVersion` in `index.html`) und im Cache-Namen in `sw.js`.
 
 ## Dateien
 

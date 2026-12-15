@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Music Timeline – Rock Edition",
+  "name": "Music Timeline",
   "short_name": "Music Timeline",
-  "description": "Musik-Zeitreise-Quiz für mehrere Spieler.",
+  "description": "Musik-Zeitreise-Quiz für mehrere Spieler mit eigenen Playlists.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
