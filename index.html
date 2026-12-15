@@ -21,7 +21,9 @@ input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px soli
 label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
 .players{display:flex;gap:8px;flex-wrap:wrap}.player{background:var(--panel2);border:1px solid var(--line);padding:9px 12px;border-radius:999px}.player.active{border-color:var(--accent);color:var(--accent)}
 .hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:13px}.score{font-variant-numeric:tabular-nums;font-weight:800}
-#playerWrap:empty,#playerWrap:has(#ytplayer:empty){display:none}#playerWrap{margin:12px 0;border-radius:14px;overflow:hidden;background:#05080f;border:1px solid var(--line)}#ytplayer{width:100%;aspect-ratio:16/9;display:block}
+#playerWrap:empty,#playerWrap:has(#ytplayer:empty){display:none}#playerWrap{margin:12px 0;border-radius:14px;overflow:hidden;background:#05080f;border:1px solid var(--line)}#ytplayer{width:100%;aspect-ratio:16/9;display:block;position:relative}
+.ytcover{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(circle,#1d2a14,#0b1020 75%);color:var(--accent);font-weight:800;font-size:17px;text-align:center;padding:10px}
+.ytcover b{font-size:44px;line-height:1}.ytcover span{color:var(--muted);font-weight:600;font-size:13px}
 .feedback{padding:12px;border-radius:12px;margin:10px 0;background:#26344d}
 .feedback.good{border:1px solid #27794c}.feedback.bad{border:1px solid #a43c55}
 hr{border:0;border-top:1px solid var(--line);margin:15px 0}
@@ -177,7 +179,7 @@ function startGame(){players=$("playerNames").value.split(",").map(x=>x.trim()).
 if(pool.length<players.length+2){alert("Zu wenige Songs für so viele Spieler. Wähle eine größere Songauswahl.");return}scores=players.map(()=>0);const starts=shuffle(pool).slice(0,players.length);timelines=starts.map(s=>[s]);used=starts.map(s=>s.key);current=0;$("targetLabel").textContent=target+" Punkte";const ys=pool.map(s=>s.year);decs=[];for(let d=Math.floor(Math.min(...ys)/10)*10;d<=Math.max(...ys);d+=10)decs.push(d);$("setup").classList.add("hidden");$("game").classList.remove("hidden");document.querySelector("header").classList.add("hidden");updateBoard();drawSong()}
 function updateBoard(){$("turnTitle").textContent=players[current]+" ist dran";$("scoreboard").innerHTML=players.map((p,i)=>`<div class="chip ${i===current?"on":""}">${esc(p)} · <b>${scores[i]}</b><div class="bar"><i style="width:${Math.min(100,scores[i]/target*100)}%"></i></div></div>`).join("")}
 function drawSong(){let pool=shuffle(eligible().filter(s=>!used.includes(s.key)));if(!pool.length){$("turnHelp").textContent="Keine ungespielten Songs mehr. Ergänze Songs oder starte neu.";currentSong=null;return}currentSong=pool[0];used.push(currentSong.key);revealed=false;placed=false;$("songInfo").classList.add("hidden");view=current;lastPlaced=null;$("next").disabled=true;$("skip").disabled=false;$("turnHelp").textContent="";armFlip();renderTimeline()}
-function loadPlayer(song){const id=videoId(song.video);$("ytplayer").innerHTML=id?`<iframe title="YouTube-Musikplayer" width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<div style="padding:35px;text-align:center">Kein gültiger YouTube-Link hinterlegt.</div>`}
+function loadPlayer(song){const id=videoId(song.video);$("ytplayer").innerHTML=id?`<iframe title="YouTube-Musikplayer" width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>${TAP_START?`<div class="ytcover"><b>▶</b>Tippen zum Abspielen<span>dann Handy umdrehen</span></div>`:""}`:`<div style="padding:35px;text-align:center">Kein gültiger YouTube-Link hinterlegt.</div>`}
 function decLabel(d){return (d<2000?String(d).slice(2):d)+"er"}
 function renderTimeline(){const arr=timelines[view]||[],mine=view===current,canPlace=mine&&!!currentSong&&!placed;
 $("ptabs").innerHTML=players.length>1?players.map((p,i)=>`<button class="ptab ${i===view?"on":""}" onclick="viewPlayer(${i})">${esc(p)}${i===current?" ●":""}</button>`).join(""):"";
@@ -201,12 +203,14 @@ const fs=Math.max(28,Math.min(76,innerWidth*.9/(Math.max(name.length,3)*.62)));
 w.innerHTML=`<div class="eq">${eq}</div><div class="guitar">🎸</div><div class="bolt" style="left:8%;top:14%;animation-delay:.6s">⚡</div><div class="bolt" style="right:8%;top:30%;animation-delay:.85s">⚡</div><div class="flash"></div><div class="wname" style="font-size:${fs}px">${esc(name)}</div><div class="wsub">hat’s gerockt!</div><div class="tap">Tippen zum Schließen</div>`;
 document.body.appendChild(w);if(navigator.vibrate)navigator.vibrate([120,80,120,80,300]);
 const close=()=>{if(w.classList.contains("out"))return;w.classList.add("out");setTimeout(()=>w.remove(),500)};w.onclick=close;setTimeout(close,6000)}
+// iPhone/iPad: Safari startet Ton nur nach einem Tippen direkt in den Player.
+const TAP_START=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 // Umdrehfunktion: Display unten = Musik, zurückdrehen = Stopp.
 const DOWN_Z=-8,DOWN_MS=700,UP_Z=-3,UP_MS=200;
 let phase="idle",since=null,wasDown=false,playTimer=0,countTimer=0,wakeLock=null;
 function setFlip(text,{manual=false,stop=false}={}){$("flipBox").classList.toggle("hidden",!text);$("flipText").textContent=text;$("manualStart").classList.toggle("hidden",!manual);$("manualStop").classList.toggle("hidden",!stop)}
 function clearFlip(){clearTimeout(playTimer);clearInterval(countTimer);$("ytplayer").innerHTML="";since=null;wasDown=false}
-function armFlip(){clearFlip();phase="armed";$("manualStart").disabled=false;setFlip("Handy mit dem Display nach unten hinlegen – die Musik startet von selbst und läuft bis zum Ende. Umdrehen stoppt sie.",{manual:true})}
+function armFlip(){clearFlip();if(TAP_START){phase="playing";loadPlayer(currentSong);setFlip("Auf dem iPhone startet die Musik nur per Tippen: Tippe unten auf ▶, dann leg das Handy mit dem Display nach unten hin. Umdrehen stoppt die Musik.",{stop:true});return}phase="armed";$("manualStart").disabled=false;setFlip("Handy mit dem Display nach unten hinlegen – die Musik startet von selbst und läuft bis zum Ende. Umdrehen stoppt sie.",{manual:true})}
 function startPlay(){clearFlip();phase="playing";loadPlayer(currentSong);setFlip("Musik läuft. Zum Stoppen das Handy umdrehen.",{stop:true})}
 function stopPlay(){clearFlip();phase="done";setFlip("Wohin gehört der Song? Tippe unten auf die passende Position.")}
 function endFlip(){clearFlip();phase="idle";setFlip("")}

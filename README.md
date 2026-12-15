@@ -11,7 +11,9 @@ Online: https://tobiasbrune25-dotcom.github.io/music-timeline/
 3. Zurückdrehen stoppt den Song, sonst läuft er bis zum Ende.
 4. Der Spieler tippt in seiner Zeitleiste (eine Spalte pro Jahrzehnt, waagerecht scrollbar) auf „＋ hier einordnen“; danach erscheinen Titel, Interpret und Jahr.
 
-Ohne Bewegungssensor: „Manuell starten (5 s)“ und „Stoppen“. „Nochmal hören“ startet den Ablauf erneut.
+Ohne Bewegungssensor: „Manuell starten (5 s)“ und „Stoppen“.
+
+Auf iPhone und iPad startet Safari Ton nur nach einem Tippen. Dort erscheint der Player sofort, verdeckt von „▶ Tippen zum Abspielen“; der Tipp geht direkt an YouTube, danach wird das Handy hingelegt. Umdrehen stoppt wie gewohnt. „Nochmal hören“ startet den Ablauf erneut.
 
 Die Schwellen stehen in `index.html` (`DOWN_Z`, `DOWN_MS`, `UP_Z`, `UP_MS`).
 
