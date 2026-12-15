@@ -13,7 +13,7 @@ Online: https://tobiasbrune25-dotcom.github.io/music-timeline/
 
 Ohne Bewegungssensor: „Manuell starten (5 s)“ und „Stoppen“.
 
-Auf iPhone und iPad startet Safari Ton nur nach einem Tippen. Dort erscheint der Player sofort, verdeckt von „▶ Tippen zum Abspielen“; der Tipp geht direkt an YouTube, danach wird das Handy hingelegt. Umdrehen stoppt wie gewohnt. „Nochmal hören“ startet den Ablauf erneut.
+Auf iPhone und iPad startet Safari Ton nur nach einem Tippen. Dort erscheint der Player sofort, verdeckt von „▶ Tippen zum Abspielen“; der Tipp geht direkt an YouTube. Weil Titel und Video verdeckt bleiben, muss das Handy nicht umgedreht werden: Der Song läuft bis zum Ende, bis „Stoppen“ oder bis er eingeordnet wird.
 
 Die Schwellen stehen in `index.html` (`DOWN_Z`, `DOWN_MS`, `UP_Z`, `UP_MS`).
 
