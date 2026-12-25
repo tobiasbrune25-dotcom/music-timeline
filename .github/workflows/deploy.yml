@@ -23,7 +23,7 @@ jobs:
       - name: App-Dateien zusammenstellen
         run: |
           mkdir _site
-          cp index.html sw.js manifest.webmanifest icon-192.png icon-512.png _site/
+          cp index.html sw.js manifest.webmanifest icon-vinyl-192.png icon-vinyl-512.png apple-touch-icon-vinyl.png _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
