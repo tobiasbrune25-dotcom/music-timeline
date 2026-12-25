@@ -1,4 +1,4 @@
-# Music Timeline (v2.0)
+# Music Timeline (v2.1)
 
 Musikquiz für mehrere Spieler an einem Smartphone: Titel, Interpret und Erscheinungsjahr raten. Eine einzelne HTML-Datei ohne Build, basierend auf der App v0.4, ergänzt um die Umdrehfunktion.
 
@@ -20,6 +20,12 @@ Das geschätzte Jahr wird vor dem Aufdecken eingetippt; die App rechnet die Jahr
 ## Abspielen
 
 Die Musik startet auf zwei Wegen: Handy 0,7 s mit dem Display nach unten hinlegen oder auf die Fläche „▶ Tippen zum Abspielen“ tippen. Die Fläche verdeckt Titel und Video. Der Song läuft bis zum Ende; Zurückdrehen oder „Stoppen“ beendet ihn früher. Auf iPhone und iPad startet Safari Ton nur nach einem Tippen, dort gibt es nur den Weg über die Fläche.
+
+Auf Android spielt die Seite während des Songs zusätzlich einen stillen Ton ab und setzt eigene Medien-Angaben („Music Timeline – Song läuft“), damit Statusleiste und Benachrichtigung nicht den YouTube-Titel zeigen. Ob Chrome diese Angaben statt der des YouTube-Players anzeigt, ist nur auf echten Geräten prüfbar.
+
+## Bedienung (Layout „ein Schritt pro Bildschirm“)
+
+Oben stehen die Punkte als Kacheln und ein Balken mit drei Schritten (Hören, Jahr, Auflösung). Der Hauptknopf sitzt fest unten: „Aufdecken“, danach „+X Punkte · weiter zu …“ (verbucht und wechselt in einem Schritt). „Gespielte Songs“ klappt auf Wunsch auf. Während des Spiels sind Verwaltung und Fußzeile ausgeblendet.
 
 Die Schwellen stehen in `index.html` (`DOWN_Z`, `DOWN_MS`, `UP_Z`, `UP_MS`). Die Versionsnummer steht oben in der App (`appVersion` in `index.html`) und im Cache-Namen in `sw.js`.
 

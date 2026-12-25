@@ -80,66 +80,79 @@ label.check{display:flex;align-items:center;gap:9px;margin-top:12px;color:var(--
 @keyframes wEq{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
 .win .tap{position:absolute;bottom:calc(28vh + 10px);left:0;right:0;font-size:13px;color:#cbd5e1;z-index:4;opacity:0;animation:wShow .4s 2.5s forwards}
 @media(prefers-reduced-motion:reduce){.win *{animation-duration:.01s!important;animation-iteration-count:1!important}.win .guitar{left:calc(50% - 26vw);bottom:calc(50% + 30px)}}
+body.ingame header,body.ingame #manage,body.ingame footer{display:none}
+.sec{background:rgba(21,29,49,.94);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.sec h4{margin:0 0 8px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.pchips{display:flex;flex-wrap:wrap;gap:6px}.pchip{display:inline-flex;align-items:center;gap:4px;min-height:38px;padding:4px 4px 4px 12px;border-radius:999px;border:1px solid var(--accent);background:#1d2a14;color:var(--accent);font-weight:700}
+.pchip button{min-height:30px;width:30px;padding:0;border-radius:50%;background:transparent;color:var(--accent);font-size:14px}
+.addp{display:flex;gap:6px;margin-top:8px}.addp input{flex:1;min-width:0}.addp button{flex:0 0 52px;font-size:20px;padding:0}
+.seg{display:flex;padding:3px;border-radius:12px;background:#0d1527;border:1px solid var(--line)}.seg label{flex:1;margin:0;text-align:center;padding:10px 4px;border-radius:9px;font-weight:800;color:var(--text);font-size:15px;cursor:pointer}.seg input{display:none}.seg label:has(input:checked){background:var(--accent);color:#18210b}
+.stepper{display:flex;align-items:center;gap:8px}.stepper button{flex:0 0 48px;font-size:20px;padding:0}.stepper input{flex:0 0 84px;text-align:center;font-size:22px;font-weight:800}
+.sec.sum{display:flex;align-items:center;justify-content:space-between;gap:10px}.sec.sum h4{margin:0}
+#setup .pick label{min-height:38px;padding:6px 12px;font-size:14px}
+.startbar{position:sticky;bottom:0;z-index:5;padding:14px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0b1020 35%)}
+.startbar p{text-align:center;margin:0 0 8px}.startbar #start{width:100%;min-height:56px;font-size:17px}
+.linkbtn{display:block;margin:14px auto 0;background:none!important;border:0;color:var(--muted);text-decoration:underline;font-weight:600;min-height:36px;padding:4px}.linkbtn.inline{display:inline;margin:0;min-height:0;font-size:13px}
+#game{padding-bottom:96px}
+.tiles{display:flex;gap:6px;overflow-x:auto}.tile{flex:1 0 66px;max-width:150px;text-align:center;border-radius:12px;background:var(--panel2);border:1px solid var(--line);padding:5px 7px 6px}
+.tile small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile b{font-size:21px;font-variant-numeric:tabular-nums;line-height:1.15}
+.tile .bar{height:3px;border-radius:3px;background:#26324a;margin-top:3px;overflow:hidden}.tile .bar i{display:block;height:100%;background:var(--accent)}
+.tile.on{border-color:var(--accent);background:#1d2a14}.tile.on small{color:var(--accent)}.tile.bump{animation:bump .7s}@keyframes bump{35%{transform:scale(1.14)}}
+.steps{display:flex;gap:4px;margin-top:9px}.steps i{flex:1;height:4px;border-radius:9px;background:var(--line);transition:background .3s}.steps i.on{background:var(--accent)}
+.g-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:14px 0 4px}.g-head b{font-size:22px;line-height:1.2}
+.help{margin:0 0 10px;color:var(--muted);font-size:14px}.help:empty{display:none}
+.lbl{color:var(--muted);font-size:13px;margin:14px 0 6px}
+.buzzgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.buzzgrid button{min-height:56px;font-size:16px}.buzzgrid .none{grid-column:1/-1;min-height:46px;font-size:14px;color:var(--muted)}
+#yearBox .yearrow{margin-top:0}#yearBox .yearrow input{height:60px;font-size:30px}#yearBox .yearrow button{min-height:60px}
+.sol{border-radius:18px;background:var(--panel);border:1px solid var(--line);padding:18px 14px;text-align:center}
+.sol .y{font-size:50px;font-weight:900;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums}.sol .t{font-size:20px;font-weight:800;margin-top:8px;overflow-wrap:anywhere}.sol .ar{color:var(--muted);overflow-wrap:anywhere}
+.pill{display:inline-block;margin-top:10px;border-radius:999px;background:#1d2a14;color:var(--accent);padding:5px 12px;font-weight:800;font-size:13px}
+.togs{display:flex;gap:8px}.togs button{flex:1;min-height:54px;font-size:16px}
+.rank{display:flex;justify-content:space-between;padding:7px 4px;font-size:16px}.rank+.rank{border-top:1px solid var(--line)}.rank b{font-variant-numeric:tabular-nums}
+.minirow{display:flex;gap:8px;margin-top:10px}.minirow button{flex:1;min-height:40px;padding:8px;font-size:14px}
+#game #playerWrap{margin:6px 0 0}
+.mainbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0b1020 40%)}.mainbar button{display:block;width:100%;max-width:868px;margin:auto;min-height:56px;font-size:17px;font-weight:800}
+.mainbar:has(#mainBtn.hidden){display:none}
 @media(min-width:650px){.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{padding:20px}}
 </style>
 </head>
 <body>
 <header>
   <h1>Music Timeline</h1>
-  <p class="sub">Das Musik-Zeitreise-Quiz mit euren Playlists · <span id="appVersion">v2.0</span></p>
+  <p class="sub">Das Musik-Zeitreise-Quiz mit euren Playlists · <span id="appVersion">v2.1</span></p>
 </header>
 <main>
-<section id="setup" class="panel">
-  <h2>Neues Spiel</h2>
-  <label for="playerNames">Spielernamen (durch Komma trennen)</label>
-  <input id="playerNames" value="Spieler 1, Spieler 2" autocomplete="off">
-  <div class="row" style="margin-top:12px">
-    <div><label for="target">Punkte zum Sieg</label><input id="target" type="number" inputmode="numeric" min="2" max="50" step="1" value="30"></div>
-    
-  </div>
-  <label>Playlists (mehrere möglich)</label>
-  <div id="plPick" class="pick"></div>
-  <label class="check" id="featuredWrap"><input type="checkbox" id="featuredOnly"> Rock Edition: nur das Startset (50 bekannte Hits)</label>
-  <label>Jahrzehnte (mehrere möglich)</label>
-  <div id="decadePick" class="pick"></div>
-  <label>Spielmodus</label>
-  <div class="pick" id="modePick">
-    <label><input type="radio" name="mode" value="turn" checked> Reihum</label>
-    <label><input type="radio" name="mode" value="quick"> Schnellraten</label>
-  </div>
-  <p class="muted small" id="modeHelp" style="margin:6px 0 0"></p>
-  <p class="small" id="poolCount" style="margin:8px 0 0"></p>
-  <button id="start" style="width:100%;margin-top:15px">Spiel starten</button>
-  <p class="muted small" id="availableCount"></p>
+<section id="setup">
+  <div class="sec"><h4>Spieler</h4><div class="pchips" id="pChips"></div>
+    <div class="addp"><input id="newPlayer" placeholder="Name eingeben" autocomplete="off" enterkeyhint="done"><button id="addPlayer" class="secondary" aria-label="Spieler hinzufügen">＋</button></div></div>
+  <div class="sec"><h4>Modus</h4>
+    <div class="seg" id="modePick"><label><input type="radio" name="mode" value="turn" checked>Reihum</label><label><input type="radio" name="mode" value="quick">Schnellraten</label></div>
+    <p class="muted small" id="modeHelp" style="margin:8px 0 0"></p></div>
+  <div class="sec"><h4>Musik</h4>
+    <div id="plPick" class="pick"></div>
+    <label class="check" id="featuredWrap"><input type="checkbox" id="featuredOnly"> Rock Edition: nur das Startset (50 Hits)</label>
+    <div id="decadePick" class="pick" style="margin-top:10px"></div></div>
+  <div class="sec sum"><h4>Ziel</h4><div class="stepper"><button class="secondary" data-t="-5" aria-label="weniger">−</button><input id="target" type="number" inputmode="numeric" min="2" max="50" step="1" value="30" aria-label="Punkte zum Sieg"><button class="secondary" data-t="5" aria-label="mehr">+</button><span class="muted small">Punkte</span></div></div>
+  <div class="startbar"><p class="small"><span id="poolCount"></span> · <button class="linkbtn inline" id="openManage">Playlists verwalten</button></p><button id="start">Spiel starten</button></div>
+  <p class="muted small" id="availableCount" style="text-align:center"></p>
 </section>
 
 <section id="game" class="hidden">
-  <div class="scorebar">
-    <div class="sb-top"><b id="turnTitle">Spieler 1 ist dran</b><span class="muted small">Ziel: <span id="targetLabel">30 Punkte</span></span></div>
-    <div class="chips" id="scoreboard"></div>
-  </div>
-  <div class="panel status">
-    <p class="small" id="turnHelp" style="margin:0 0 8px;font-weight:700;color:var(--accent)"></p>
-    <div id="flipBox" class="feedback"><b id="flipText"></b><div class="row" style="margin-top:10px"><button id="manualStart" class="secondary hidden">Manuell starten (5 s)</button><button id="manualStop" class="hidden">Stoppen</button></div></div>
-    <div id="playerWrap"><div id="ytplayer"></div></div>
-    <div id="buzzBox" class="feedback hidden"><b>Wer hat sich zuerst gemeldet?</b><div class="choice" id="buzzBtns"></div></div>
-    <div id="yearBox" class="feedback hidden">
-      <b id="yearLabel">Geschätztes Jahr</b>
-      <div class="yearrow"><button class="secondary" data-d="-10">−10</button><button class="secondary" data-d="-1">−1</button><input id="yearGuess" type="number" inputmode="numeric" min="1900" max="2035" placeholder="Jahr"><button class="secondary" data-d="1">+1</button><button class="secondary" data-d="10">+10</button></div>
-      <button id="revealBtn" style="width:100%;margin-top:10px" disabled>Aufdecken</button>
-    </div>
-    <div id="songInfo" class="feedback hidden"></div>
-    <div class="row" id="songBtns">
-      <button id="replay" class="secondary">Nochmal hören</button>
-      <button id="skip" class="secondary">Video geht nicht</button>
-    </div>
-    <button id="next" disabled style="width:100%;margin-top:10px">Weiter</button>
-  </div>
-  <h2 style="margin:18px 0 6px">Gespielte Songs</h2>
-  <div id="history" class="panel" style="margin-top:0;padding:6px 14px"><p class="muted small">Noch keine Songs gespielt.</p></div>
+  <div class="scorebar"><div class="tiles" id="scoreboard"></div><div class="steps" id="steps"><i></i><i></i><i></i></div></div>
+  <div class="g-head"><b id="turnTitle"></b><span class="muted small">Ziel <span id="targetLabel"></span></span></div>
+  <p class="help" id="turnHelp"></p>
+  <div id="playerWrap"><div id="ytplayer"></div></div>
+  <div id="buzzBox" class="hidden"><div class="lbl">Wer hat sich zuerst gemeldet?</div><div class="buzzgrid" id="buzzBtns"></div></div>
+  <div id="yearBox" class="hidden"><div class="lbl" id="yearLabel">Welches Jahr?</div>
+    <div class="yearrow"><button class="secondary" data-d="-10">−10</button><button class="secondary" data-d="-1">−1</button><input id="yearGuess" type="number" inputmode="numeric" min="1900" max="2035" placeholder="Jahr" enterkeyhint="done"><button class="secondary" data-d="1">+1</button><button class="secondary" data-d="10">+10</button></div></div>
+  <div id="songInfo" class="hidden"></div>
+  <div class="minirow" id="songBtns"><button id="manualStop" class="secondary hidden">■ Stoppen</button><button id="replay" class="secondary">↻ Nochmal</button><button id="skip" class="secondary">Video geht nicht</button></div>
+  <button class="linkbtn hidden" id="histToggle"></button>
+  <div id="history" class="panel hidden" style="padding:6px 14px"></div>
+  <div class="mainbar"><button id="mainBtn" class="hidden"></button></div>
 </section>
 
-<section class="panel">
+<section class="panel" id="manage">
   <details>
     <summary>Playlists und Songs verwalten</summary>
     <h3 style="margin-top:12px">Playlists</h3>
@@ -191,46 +204,60 @@ if(!selDecs)selDecs=new Set();for(const d of all)if(!knownDecs.has(d)){knownDecs
 $("decadePick").innerHTML=all.map(d=>`<label><input type="checkbox" value="${d}" ${selDecs.has(d)?"checked":""}> ${decLabel(d)}</label>`).join("");updatePoolCount()}
 function updatePoolCount(){const n=eligible().length,el=$("poolCount");el.textContent=!selPl.size?"Bitte mindestens eine Playlist auswählen.":selDecs.size?n+" Songs in der Auswahl":"Bitte mindestens ein Jahrzehnt auswählen.";el.style.color=n<2?"var(--bad)":"var(--muted)"}
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-const MODE_HELP={turn:"Reihum: Wer dran ist, sagt Titel, Interpret und Jahr. Titel 1 Punkt, Interpret 1 Punkt, Jahr 5 Punkte (pro Jahr daneben 1 weniger).",quick:"Schnellraten: Alle hören zu, wer es zuerst weiß, meldet sich. Punkte wie bei Reihum – ist gar nichts richtig, gibt es 5 Punkte Abzug."};
+const MODE_HELP={turn:"Wer dran ist, rät. Titel 1 · Interpret 1 · Jahr bis 5 Punkte (pro Jahr daneben 1 weniger).",quick:"Alle hören zu, wer es zuerst weiß, meldet sich. Punkte wie bei Reihum – ist nichts richtig: −5."};
 function selMode(){return document.querySelector('input[name="mode"]:checked')?.value||"turn"}
-function startGame(){players=$("playerNames").value.split(",").map(x=>x.trim()).filter(Boolean);if(players.length<1){alert("Bitte mindestens einen Spielernamen eingeben.");return}target=Math.round(+$("target").value);if(!(target>=2&&target<=50)){alert("Bitte bei „Punkte zum Sieg“ eine Zahl zwischen 2 und 50 eingeben.");$("target").focus();return}if(!selPl.size){alert("Bitte mindestens eine Playlist auswählen.");return}if(!selDecs.size){alert("Bitte mindestens ein Jahrzehnt auswählen.");return}if(eligible().length<1){alert("In der Auswahl sind keine Songs. Wähle weitere Playlists oder Jahrzehnte oder nimm den Haken bei „nur das Startset“ heraus.");return}
-mode=selMode();localStorage.setItem("mt_mode_v2",mode);scores=players.map(()=>0);history=[];used=[];winner=-1;round=0;current=0;$("targetLabel").textContent=target+" Punkte";$("setup").classList.add("hidden");$("game").classList.remove("hidden");document.querySelector("header").classList.add("hidden");renderHistory();drawSong()}
-function updateBoard(){$("turnTitle").textContent=mode==="quick"?"Schnellraten · Song "+round:players[current]+" ist dran";$("scoreboard").innerHTML=players.map((p,i)=>`<div class="chip ${mode==="turn"&&i===current?"on":""}">${esc(p)} · <b>${String(scores[i]).replace("-","−")}</b><div class="bar"><i style="width:${Math.max(0,Math.min(100,scores[i]/target*100))}%"></i></div></div>`).join("")}
-function drawSong(){let pool=shuffle(eligible().filter(s=>!used.includes(s.key)));if(!pool.length){$("turnHelp").textContent="Alle Songs der Auswahl sind gespielt. Starte neu oder wähle mehr Playlists.";currentSong=null;endFlip();showStage();return}
- currentSong=pool[0];used.push(currentSong.key);round++;guesser=mode==="turn"?current:-1;guessYear=null;okT=okA=false;stage=mode==="quick"?"buzz":"year";
- $("songInfo").classList.add("hidden");$("yearGuess").value="";$("next").disabled=true;
- $("turnHelp").textContent=mode==="quick"?"Alle hören zu – wer es zuerst weiß, meldet sich!":players[current]+": Titel, Interpret und Jahr laut sagen, dann das Jahr unten eintippen.";
- updateBoard();showStage();armFlip()}
-function showStage(){const live=!!currentSong;
- $("buzzBox").classList.toggle("hidden",!(live&&stage==="buzz"));
- if(live&&stage==="buzz")$("buzzBtns").innerHTML=players.map((p,i)=>`<button class="secondary" onclick="buzz(${i})">${esc(p)}</button>`).join("")+`<button class="secondary" onclick="nobody()">Keiner weiß es</button>`;
- $("yearBox").classList.toggle("hidden",!(live&&stage==="year"));
- if(stage==="year"&&guesser>=0)$("yearLabel").textContent="Geschätztes Jahr von "+players[guesser];
- $("songBtns").classList.toggle("hidden",!(live&&(stage==="buzz"||stage==="year")));
- $("skip").disabled=!(stage==="buzz"||stage==="year");checkYear()}
-function checkYear(){const y=+$("yearGuess").value;$("revealBtn").disabled=!(y>=1900&&y<=2035)}
-window.buzz=function(i){guesser=i;stage="year";stopPlay();setFlip("");$("turnHelp").textContent=players[i]+" hat sich gemeldet: Titel, Interpret und Jahr laut sagen, dann das Jahr eintippen.";showStage();$("yearGuess").focus()};
-window.nobody=function(){endFlip();stage="done";history.unshift({who:-1,song:currentSong,pts:0,note:"keiner wusste es"});
- info("",`<b>Keiner wusste es.</b><br>${esc(currentSong.artist)} – ${esc(currentSong.title)} (${currentSong.year})`);finishRound()};
-function info(cls,html){$("songInfo").className="feedback "+cls;$("songInfo").innerHTML=html}
+let setupPlayers=ls("mt_players_v1",["Spieler 1","Spieler 2"]),histOpen=false;
+function renderPlayers(){$("pChips").innerHTML=setupPlayers.map((p,i)=>`<span class="pchip">${esc(p)}<button aria-label="${esc(p)} entfernen" onclick="rmPlayer(${i})">✕</button></span>`).join("")||`<span class="muted small">Noch keine Spieler – Namen unten eingeben.</span>`;localStorage.setItem("mt_players_v1",JSON.stringify(setupPlayers))}
+window.rmPlayer=i=>{setupPlayers.splice(i,1);renderPlayers()};
+function addPlayer(){const v=$("newPlayer").value;v.split(",").map(x=>x.trim().slice(0,24)).filter(Boolean).forEach(x=>setupPlayers.push(x));$("newPlayer").value="";renderPlayers()}
+function startGame(){addPlayer();if(!setupPlayers.length){alert("Bitte mindestens einen Spieler hinzufügen.");$("newPlayer").focus();return}players=[...setupPlayers];target=Math.round(+$("target").value);if(!(target>=2&&target<=50)){alert("Bitte beim Ziel eine Zahl zwischen 2 und 50 eingeben.");$("target").focus();return}if(!selPl.size){alert("Bitte mindestens eine Playlist auswählen.");return}if(!selDecs.size){alert("Bitte mindestens ein Jahrzehnt auswählen.");return}if(eligible().length<1){alert("In der Auswahl sind keine Songs. Wähle weitere Playlists oder Jahrzehnte oder nimm den Haken bei „nur das Startset“ heraus.");return}
+ mode=selMode();localStorage.setItem("mt_mode_v2",mode);localStorage.setItem("mt_target_v1",target);scores=players.map(()=>0);history=[];used=[];winner=-1;round=0;current=0;histOpen=false;$("targetLabel").textContent=target;
+ $("setup").classList.add("hidden");$("game").classList.remove("hidden");document.body.classList.add("ingame");renderHistory();drawSong()}
+function updateBoard(){const on=mode==="turn"?current:stage==="buzz"?-1:guesser;
+ $("turnTitle").textContent=mode==="turn"?players[current]+" ist dran":stage==="buzz"?"Song "+round+" · Wer weiß es?":stage==="over"?"Spielende":stage==="nobody"?"Song "+round+" · Keiner wusste es":players[guesser]+" rät";
+ $("scoreboard").innerHTML=players.map((p,i)=>`<div class="tile ${i===on?"on":""}"><small>${esc(p)}</small><b>${String(scores[i]).replace("-","−")}</b><div class="bar"><i style="width:${Math.max(0,Math.min(100,scores[i]/target*100))}%"></i></div></div>`).join("")}
+function updSteps(){let n=1;if(["revealed","nobody","over"].includes(stage))n=3;else if(stage==="year"&&(mode==="quick"||phase==="playing"||phase==="done"||$("yearGuess").value))n=2;
+ [...$("steps").children].forEach((x,i)=>x.classList.toggle("on",i<n))}
+function drawSong(){const pool=shuffle(eligible().filter(s=>!used.includes(s.key)));
+ if(!pool.length){currentSong=null;endFlip();stage="empty";$("turnHelp").textContent="Alle Songs der Auswahl sind gespielt.";showStage();return}
+ currentSong=pool[0];used.push(currentSong.key);round++;guesser=mode==="turn"?current:-1;guessYear=null;okT=okA=false;stage=mode==="quick"?"buzz":"year";$("yearGuess").value="";
+ $("turnHelp").textContent=mode==="quick"?"Alle hören zu – wer es weiß, meldet sich.":"Titel, Interpret und Jahr laut sagen, dann das Jahr eintippen.";
+ showStage();armFlip();scrollTo(0,0)}
+function showStage(){const guess=stage==="buzz"||stage==="year";
+ $("buzzBox").classList.toggle("hidden",stage!=="buzz");
+ if(stage==="buzz")$("buzzBtns").innerHTML=players.map((p,i)=>`<button class="secondary" onclick="buzz(${i})">${esc(p)}</button>`).join("")+`<button class="secondary none" onclick="nobody()">Keiner weiß es</button>`;
+ $("yearBox").classList.toggle("hidden",stage!=="year");
+ if(stage==="year")$("yearLabel").textContent=mode==="quick"?"Welches Jahr sagt "+players[guesser]+"?":"Welches Jahr?";
+ $("songInfo").classList.toggle("hidden",!["revealed","nobody","over"].includes(stage));
+ $("songBtns").classList.toggle("hidden",!(currentSong&&guess));
+ $("histToggle").textContent=`Gespielte Songs (${history.length}) ${histOpen?"▴":"▾"}`;$("histToggle").classList.toggle("hidden",!history.length);$("history").classList.toggle("hidden",!histOpen||!history.length);
+ updateBoard();updateMain();updSteps()}
+function updateMain(){const b=$("mainBtn");let t="",dis=false;
+ if(stage==="year"){t="Aufdecken";const y=+$("yearGuess").value;dis=!(y>=1900&&y<=2035)}
+ else if(stage==="revealed"){const {pts}=calc(),v=(pts>0?"+":pts<0?"−":"")+Math.abs(pts)+(Math.abs(pts)===1?" Punkt":" Punkte");t=mode==="quick"?v+" für "+players[guesser]+" · nächster Song":v+" · weiter zu "+players[(current+1)%players.length]}
+ else if(stage==="nobody")t="Nächster Song";else if(stage==="over")t="Spiel beenden";else if(stage==="empty")t="Neues Spiel";
+ b.textContent=t;b.classList.toggle("hidden",!t);b.disabled=dis}
+window.buzz=function(i){guesser=i;stage="year";stopPlay();$("turnHelp").textContent="Titel, Interpret und Jahr laut sagen, dann das Jahr eintippen.";showStage();$("yearGuess").focus()};
+window.nobody=function(){endFlip();stage="nobody";history.unshift({who:-1,song:currentSong,pts:0,note:"keiner wusste es"});renderHistory();$("turnHelp").textContent="";
+ $("songInfo").innerHTML=solHtml(currentSong,`<div class="pill" style="background:var(--panel2);color:var(--muted)">Keiner wusste es</div>`);showStage()};
+function solHtml(s,extra=""){return `<div class="sol"><div class="y">${s.year}</div><div class="t">${esc(s.title)}</div><div class="ar">${esc(s.artist)}</div>${extra}</div>`}
 const yearPts=(g,y)=>Math.max(0,5-Math.abs(g-y));
 function calc(){const yp=yearPts(guessYear,currentSong.year),base=(okT?1:0)+(okA?1:0)+yp;return {yp,pts:mode==="quick"&&base===0?-5:base}}
-function reveal(){const y=+$("yearGuess").value;if(!(y>=1900&&y<=2035))return;guessYear=y;endFlip();stage="revealed";showStage();renderReveal()}
+function reveal(){const y=+$("yearGuess").value;if(!(y>=1900&&y<=2035))return;$("yearGuess").blur();guessYear=y;endFlip();stage="revealed";$("turnHelp").textContent="";renderReveal();showStage();scrollTo(0,0)}
 function renderReveal(){const s=currentSong,d=Math.abs(guessYear-s.year),{yp,pts}=calc();
- info("",`<div style="font-size:18px"><b>${esc(s.artist)}</b> – <b>${esc(s.title)}</b> (${s.year})</div>
- <div style="margin-top:6px">Jahr: ${guessYear} geschätzt – ${d===0?"genau richtig!":d+(d===1?" Jahr":" Jahre")+" daneben"} → <b>${yp} ${yp===1?"Punkt":"Punkte"}</b></div>
- <div style="margin-top:10px"><b>Was hat ${esc(players[guesser])} richtig gesagt?</b></div>
- <div class="choice"><button class="tog ${okT?"on":""}" onclick="tog('t')">${okT?"✓":"○"} Titel · 1</button><button class="tog ${okA?"on":""}" onclick="tog('a')">${okA?"✓":"○"} Interpret · 1</button></div>
- <button id="bookBtn" style="width:100%;margin-top:10px" onclick="book()">${pts<0?"−5 Punkte verbuchen (nichts richtig)":"+"+pts+(pts===1?" Punkt":" Punkte")+" für "+esc(players[guesser])+" verbuchen"}</button>`)}
-window.tog=function(k){if(stage!=="revealed")return;if(k==="t")okT=!okT;else okA=!okA;renderReveal()};
-window.book=function(){if(stage!=="revealed")return;const {yp,pts}=calc();scores[guesser]+=pts;stage="done";
- const parts=[okT?"Titel ✓":"",okA?"Interpret ✓":"","Jahr "+guessYear+" ("+yp+")"].filter(Boolean).join(" · ");
- history.unshift({who:guesser,song:currentSong,pts,note:parts});
- info(pts>0?"good":pts<0?"bad":"",`<b>${pts>0?"+":pts<0?"−":""}${Math.abs(pts)} ${Math.abs(pts)===1?"Punkt":"Punkte"} für ${esc(players[guesser])}</b><br>${esc(currentSong.artist)} – ${esc(currentSong.title)} (${currentSong.year})<br><span class="muted small">${parts}</span>`);finishRound()};
-function finishRound(){updateBoard();renderHistory();showStage();$("turnHelp").textContent="";const w=scores.reduce((b,x,i)=>x>=target&&(b<0||x>scores[b])?i:b,-1);
- if(w>=0&&winner<0){winner=w;showWin(players[w]);$("turnHelp").textContent=players[w]+" hat gewonnen!"}
- $("next").textContent=winner>=0?"Spiel beenden":mode==="quick"?"Nächster Song":"Nächster Spieler";$("next").disabled=false}
-function renderHistory(){$("history").innerHTML=history.length?history.map(h=>`<div class="hrow"><span class="pts ${h.pts>0?"pos":h.pts<0?"neg":""}">${h.pts>0?"+":h.pts<0?"−":""}${Math.abs(h.pts)}</span><span><b>${h.who>=0?esc(players[h.who]):"—"}</b> · ${esc(h.song.artist)} – ${esc(h.song.title)} (${h.song.year})<br><span class="muted">${esc(h.note)}</span></span></div>`).join(""):`<p class="muted small">Noch keine Songs gespielt.</p>`}
+ $("songInfo").innerHTML=solHtml(s,`<div class="pill">${guessYear} getippt · ${d===0?"genau!":d+" daneben"} → ${yp} ${yp===1?"Punkt":"Punkte"}</div>`)+
+ `<div class="lbl">Was hat ${esc(players[guesser])} richtig gesagt?</div><div class="togs"><button class="tog ${okT?"on":""}" onclick="tog('t')">${okT?"✓ ":""}Titel</button><button class="tog ${okA?"on":""}" onclick="tog('a')">${okA?"✓ ":""}Interpret</button></div>`+
+ (pts<0?`<p class="small" style="text-align:center;color:var(--bad);margin:8px 0 0">Nichts richtig → 5 Punkte Abzug</p>`:"")}
+window.tog=function(k){if(stage!=="revealed")return;if(k==="t")okT=!okT;else okA=!okA;renderReveal();updateMain()};
+function book(){if(stage!=="revealed")return;const {yp,pts}=calc(),g=guesser;scores[g]+=pts;
+ history.unshift({who:g,song:currentSong,pts,note:[okT?"Titel ✓":"",okA?"Interpret ✓":"","Jahr "+guessYear+" ("+yp+")"].filter(Boolean).join(" · ")});renderHistory();
+ const w=scores.reduce((b,x,i)=>x>=target&&(b<0||x>scores[b])?i:b,-1);
+ if(w>=0){winner=w;stage="over";$("turnHelp").textContent="";const r=players.map((p,i)=>[p,scores[i]]).sort((a,b)=>b[1]-a[1]);
+  $("songInfo").innerHTML=`<div class="sol"><div class="t">🏆 ${esc(players[w])} gewinnt!</div><div style="margin-top:10px;text-align:left">${r.map(([p,x],k)=>`<div class="rank"><span>${k+1}. ${esc(p)}</span><b>${String(x).replace("-","−")}</b></div>`).join("")}</div></div>`;showStage();showWin(players[w])}
+ else nextTurn();
+ $("scoreboard").children[g]?.classList.add("bump")}
+function nextTurn(){if(mode==="turn")current=(current+1)%players.length;drawSong()}
+function renderHistory(){$("history").innerHTML=history.map(h=>`<div class="hrow"><span class="pts ${h.pts>0?"pos":h.pts<0?"neg":""}">${h.pts>0?"+":h.pts<0?"−":""}${Math.abs(h.pts)}</span><span><b>${h.who>=0?esc(players[h.who]):"—"}</b> · ${esc(h.song.artist)} – ${esc(h.song.title)} (${h.song.year})<br><span class="muted">${esc(h.note)}</span></span></div>`).join("")}
 function decLabel(d){return (d<2000?String(d).slice(2):d)+"er"}
 function loadPlayer(song){const id=videoId(song.video);$("ytplayer").innerHTML=id?`<iframe title="YouTube-Musikplayer" width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>${TAP_START?`<div class="ytcover"><b>▶</b>Tippen zum Abspielen<span>Titel und Video bleiben verdeckt</span></div>`:`<div class="ytcover"><b>♪</b>Musik läuft<span>Titel und Video bleiben verdeckt</span></div>`}`:`<div style="padding:35px;text-align:center">Kein gültiger YouTube-Link hinterlegt.</div>`}
 function showWin(name){document.querySelector(".win")?.remove();const w=document.createElement("div");w.className="win";
@@ -244,29 +271,43 @@ const TAP_START=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platfor
 // Umdrehfunktion: Display unten = Musik, zurückdrehen = Stopp.
 const DOWN_Z=-8,DOWN_MS=700,UP_Z=-3,UP_MS=200;
 let phase="idle",since=null,wasDown=false,playTimer=0,countTimer=0,wakeLock=null;
-function setFlip(text,{manual=false,stop=false}={}){$("flipBox").classList.toggle("hidden",!text);$("flipText").textContent=text;$("manualStart").classList.toggle("hidden",!manual);$("manualStop").classList.toggle("hidden",!stop)}
-function clearFlip(){clearTimeout(playTimer);clearInterval(countTimer);$("ytplayer").innerHTML="";since=null;wasDown=false}
-function armFlip(){clearFlip();if(TAP_START){phase="tap";loadPlayer(currentSong);setFlip("Tippe unten auf ▶ – der Song läuft verdeckt bis zum Ende. Danach raten.",{stop:true});return}phase="armed";$("ytplayer").innerHTML=`<button class="ytcover" id="tapStart"><b>▶</b>Tippen zum Abspielen<span>oder Handy mit dem Display nach unten hinlegen</span></button>`;$("tapStart").onclick=startPlay;setFlip("Handy mit dem Display nach unten hinlegen oder unten auf ▶ tippen – der Song läuft verdeckt bis zum Ende. Umdrehen oder „Stoppen“ beendet ihn.")}
-function startPlay(){clearFlip();phase="playing";loadPlayer(currentSong);setFlip("Musik läuft. Zum Stoppen das Handy umdrehen oder auf „Stoppen“ tippen.",{stop:true})}
-function stopPlay(){clearFlip();phase="done";setFlip(stage==="year"||stage==="buzz"?"Musik gestoppt. „Nochmal hören“ spielt den Song erneut.":"")}
+function setFlip(_,{stop=false}={}){$("manualStop").classList.toggle("hidden",!stop)}
+// Stiller Ton auf der Hauptseite: Android zeigt dann „Music Timeline“ statt des YouTube-Titels in Statusleiste und Benachrichtigung.
+let silent=null;
+function silentUrl(){const n=80000,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+ w(0,"RIFF");v.setUint32(4,36+n,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,"data");v.setUint32(40,n,true);new Uint8Array(b,44).fill(128);
+ return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))}
+function maskOn(){if(TAP_START)return;try{if(!silent){silent=new Audio(silentUrl());silent.loop=true}silent.play().catch(()=>{});
+ if("mediaSession" in navigator&&window.MediaMetadata){navigator.mediaSession.metadata=new MediaMetadata({title:"Music Timeline",artist:"Song läuft – wer weiß es?",album:"Music Timeline",artwork:[{src:"icon-vinyl-512.png",sizes:"512x512",type:"image/png"},{src:"icon-vinyl-192.png",sizes:"192x192",type:"image/png"}]});navigator.mediaSession.playbackState="playing";
+  for(const a of ["pause","stop"])try{navigator.mediaSession.setActionHandler(a,()=>stopPlay())}catch{}}}catch{}}
+function maskOff(){try{if(silent)silent.pause();if("mediaSession" in navigator)navigator.mediaSession.playbackState="paused"}catch{}}
+function clearFlip(){clearTimeout(playTimer);clearInterval(countTimer);$("ytplayer").innerHTML="";since=null;wasDown=false;maskOff()}
+function armFlip(){clearFlip();if(TAP_START){phase="tap";loadPlayer(currentSong);setFlip("",{stop:true});updSteps();return}phase="armed";$("ytplayer").innerHTML=`<button class="ytcover" id="tapStart"><b>▶</b>Tippen zum Abspielen<span>oder Handy mit dem Display nach unten hinlegen</span></button>`;$("tapStart").onclick=startPlay;setFlip("");updSteps()}
+function startPlay(){clearFlip();phase="playing";maskOn();loadPlayer(currentSong);setFlip("",{stop:true});updSteps()}
+function replayNow(){if(TAP_START)armFlip();else startPlay()}
+function stopPlay(){clearFlip();phase="done";setFlip("");if(currentSong&&(stage==="year"||stage==="buzz")){$("ytplayer").innerHTML=`<button class="ytcover" id="againCover"><b>↻</b>Nochmal hören<span>Musik gestoppt</span></button>`;$("againCover").onclick=replayNow}updSteps()}
 function endFlip(){clearFlip();phase="idle";setFlip("")}
 window.addEventListener("devicemotion",e=>{const z=e.accelerationIncludingGravity?.z;if(z==null)return;const t=performance.now();
   if(phase==="armed"){if(z<DOWN_Z){since??=t;if(t-since>=DOWN_MS)startPlay()}else since=null}
   else if(phase==="playing"){if(z<DOWN_Z)wasDown=true;if(wasDown&&z>UP_Z){since??=t;if(t-since>=UP_MS)stopPlay()}else since=null}});
-$("manualStart").onclick=()=>{let n=5;phase="countdown";$("manualStart").disabled=true;const tick=()=>$("flipText").textContent=`Start in ${n} s – Handy ablegen.`;tick();countTimer=setInterval(()=>{if(--n>0)tick();else startPlay()},1000)};
 $("manualStop").onclick=stopPlay;
 function askMotion(){if(TAP_START)return;const D=window.DeviceMotionEvent;if(D&&typeof D.requestPermission==="function")D.requestPermission().catch(()=>{})}
 function keepAwake(){if(!wakeLock&&navigator.wakeLock)navigator.wakeLock.request("screen").then(l=>{wakeLock=l;l.addEventListener("release",()=>wakeLock=null)}).catch(()=>{})}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&!$("game").classList.contains("hidden"))keepAwake()});
 setFlip("");
 $("start").onclick=()=>{askMotion();keepAwake();startGame()};
-$("replay").onclick=()=>{if(currentSong&&(stage==="buzz"||stage==="year"))armFlip()};
+$("replay").onclick=()=>{if(currentSong&&(stage==="buzz"||stage==="year"))replayNow()};
 $("skip").onclick=()=>{if(!currentSong||!(stage==="buzz"||stage==="year"))return;endFlip();used=used.filter(k=>k!==currentSong.key);round--;drawSong()};
-$("next").onclick=()=>{if(stage!=="done"&&currentSong)return;askMotion();keepAwake();if(winner>=0){const r=players.map((p,i)=>[p,scores[i]]).sort((a,b)=>b[1]-a[1]);alert(players[winner]+" gewinnt!\n\n"+r.map(([p,x],k)=>(k+1)+". "+p+": "+x+" Punkte").join("\n"));location.reload();return}if(mode==="turn")current=(current+1)%players.length;drawSong()};
-$("revealBtn").onclick=reveal;
-$("yearGuess").addEventListener("input",checkYear);
+$("mainBtn").onclick=()=>{askMotion();keepAwake();if(stage==="year")reveal();else if(stage==="revealed")book();else if(stage==="nobody")nextTurn();else if(stage==="over"||stage==="empty")location.reload()};
+$("histToggle").onclick=()=>{histOpen=!histOpen;showStage()};
+$("yearGuess").addEventListener("input",()=>{updateMain();updSteps()});
 $("yearGuess").addEventListener("keydown",e=>{if(e.key==="Enter")reveal()});
-document.querySelectorAll(".yearrow button").forEach(b=>b.onclick=()=>{const v=+$("yearGuess").value||2000;$("yearGuess").value=Math.max(1900,Math.min(2035,v+ +b.dataset.d));checkYear()});
+document.querySelectorAll(".yearrow button").forEach(b=>b.onclick=()=>{const v=+$("yearGuess").value||2000;$("yearGuess").value=Math.max(1900,Math.min(2035,v+ +b.dataset.d));updateMain();updSteps()});
+$("addPlayer").onclick=addPlayer;$("newPlayer").addEventListener("keydown",e=>{if(e.key==="Enter")addPlayer()});
+document.querySelectorAll(".stepper button").forEach(b=>b.onclick=()=>{$("target").value=Math.max(2,Math.min(50,(Math.round(+$("target").value)||30)+ +b.dataset.t))});
+$("openManage").onclick=()=>{const d=document.querySelector("#manage details");d.open=true;d.scrollIntoView({behavior:"smooth"})};
+{const t=+localStorage.getItem("mt_target_v1");if(t>=2&&t<=50)$("target").value=t}
+renderPlayers();
 function renderPlPick(){$("plPick").innerHTML=allPl().map(p=>`<label><input type="checkbox" value="${esc(p.id)}" ${selPl.has(p.id)?"checked":""}> ${esc(p.name)} · ${p.songs.length}</label>`).join("");$("featuredWrap").classList.toggle("hidden",!selPl.has("rock"))}
 function download(name,data){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 window.exportPl=id=>{const p=allPl().find(x=>x.id===id);if(p)download(p.name.replace(/[^\wäöüÄÖÜß-]+/g,"-")+".json",plSongs(p).map(({pl,key,...s})=>s))};
